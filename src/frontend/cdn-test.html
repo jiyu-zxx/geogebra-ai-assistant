@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GeoGebra CDN诊断</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .test { margin: 10px 0; padding: 10px; border-left: 4px solid #ccc; }
+        .success { border-color: green; background: #f0fff0; }
+        .error { border-color: red; background: #fff0f0; }
+        .loading { border-color: orange; background: #fffaf0; }
+    </style>
+</head>
+<body>
+    <h1>GeoGebra CDN连接测试</h1>
+    
+    <div id="test1" class="test loading">
+        测试CDN 1: https://www.geogebra.org/apps/deployggb.js
+    </div>
+    
+    <div id="test2" class="test loading">
+        测试CDN 2: https://cdn.geogebra.org/apps/deployggb.js
+    </div>
+    
+    <div id="test3" class="test loading">
+        测试CDN 3: https://www.geogebra.org/apps/5.0/deployggb.js
+    </div>
+
+    <script>
+        // 测试CDN函数
+        function testCDN(url, elementId) {
+            const script = document.createElement('script');
+            script.src = url;
+            
+            script.onload = function() {
+                document.getElementById(elementId).className = 'test success';
+                document.getElementById(elementId).innerHTML += ' ✅ <strong>连接成功</strong>';
+                console.log('成功加载:', url);
+            };
+            
+            script.onerror = function() {
+                document.getElementById(elementId).className = 'test error';
+                document.getElementById(elementId).innerHTML += ' ❌ <strong>连接失败</strong>';
+                console.log('失败加载:', url);
+            };
+            
+            document.head.appendChild(script);
+        }
+
+        // 依次测试所有CDN
+        setTimeout(() => testCDN('https://www.geogebra.org/apps/deployggb.js', 'test1'), 100);
+        setTimeout(() => testCDN('https://cdn.geogebra.org/apps/deployggb.js', 'test2'), 500);
+        setTimeout(() => testCDN('https://www.geogebra.org/apps/5.0/deployggb.js', 'test3'), 1000);
+    </script>
+</body>
+</html>
